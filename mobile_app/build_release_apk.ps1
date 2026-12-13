@@ -3,7 +3,7 @@
 Runs static analysis + unit/widget tests and builds the Android release APK.
 
 .EXAMPLE
-cd D:\projects\pc_remote_controller\mobile_app
+cd mobile_app
 .\build_release_apk.ps1
 .\build_release_apk.ps1 -SplitPerAbi
 #>

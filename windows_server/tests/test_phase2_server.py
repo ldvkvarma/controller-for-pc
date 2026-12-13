@@ -67,22 +67,22 @@ class TestSecurityModules(unittest.TestCase):
 
             for _ in range(4):
                 with self.assertRaises(PairingError) as ctx:
-                    pm.pair_device("000000" if pin != "000000" else "999999", "Android-Test")
+                    pm.pair_device("000000" if pin != "000000" else "999999", "Android Phone")
                 self.assertEqual(ctx.exception.code, "INVALID_PIN")
 
             with self.assertRaises(PairingError) as lock_ctx:
-                pm.pair_device("000000" if pin != "000000" else "999999", "Android-Test")
+                pm.pair_device("000000" if pin != "000000" else "999999", "Android Phone")
             self.assertEqual(lock_ctx.exception.code, "PAIR_LOCKED")
 
             pin2, _ = pm.generate_pin()
-            device_id, token = pm.pair_device(pin2, "Android-Test")
+            device_id, token = pm.pair_device(pin2, "Android Phone")
             self.assertTrue(device_id.startswith("dev_"))
             self.assertGreater(len(token), 20)
 
             # Reload from disk to verify persistence without plaintext tokens
             pm_reloaded = PairingManager(store_path=store, pin_ttl_sec=120)
             verified = pm_reloaded.verify_device_token(device_id, token)
-            self.assertEqual(verified.device_name, "Android-Test")
+            self.assertEqual(verified.device_name, "Android Phone")
 
             with self.assertRaises(PairingError) as bad_tok:
                 pm_reloaded.verify_device_token(device_id, "wrong-token")
@@ -195,7 +195,7 @@ class TestDiscoveryAndWebSocketServer(unittest.IsolatedAsyncioTestCase):
                             {
                                 "id": "p1",
                                 "type": "pair",
-                                "payload": {"pin": pin, "device_name": "Android-Test"},
+                                "payload": {"pin": pin, "device_name": "Android Phone"},
                             }
                         )
                     )

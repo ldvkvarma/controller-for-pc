@@ -1,11 +1,17 @@
-# PC Remote Controller (Phone-to-PC Wireless Controller)
+# Controller (Phone-to-PC Wireless Controller)
 
 Local-network Android-to-Windows remote controller supporting Mouse, Keyboard, Gaming Joystick (WASD & genuine XInput Virtual Xbox 360 Controller), Media, and Windows PC Controls.
+
+## Direct Downloads (GitHub Releases)
+
+- **Android App (`Controller.apk`)**: https://github.com/ldvkvarma/controller-for-pc/releases/latest/download/Controller.apk
+- **Windows Server Portable (`ControllerServer-Windows.zip`)**: https://github.com/ldvkvarma/controller-for-pc/releases/latest/download/ControllerServer-Windows.zip
+- **Windows Installer (`ControllerServerSetup.exe`, if built with Inno Setup)**: https://github.com/ldvkvarma/controller-for-pc/releases/latest/download/ControllerServerSetup.exe
 
 ## Network & Hardware Architecture
 
 ```text
-Android Smartphone (Wi-Fi)
+Android Smartphone
         |  Wi-Fi (Local LAN, no internet required)
         v
    Wi-Fi Router
@@ -43,7 +49,7 @@ Windows 11 Desktop PC (Python WebSocket Server)
 
 ### Windows Server Executable & Installer
 ```powershell
-cd D:\projects\pc_remote_controller\windows_server
+cd windows_server
 .\packaging\build_windows_exe.ps1
 .\packaging\install_local_user.ps1 -DesktopShortcut
 ```
@@ -51,7 +57,7 @@ cd D:\projects\pc_remote_controller\windows_server
 
 ### Android Release APK
 ```powershell
-cd D:\projects\pc_remote_controller\mobile_app
+cd mobile_app
 .\build_release_apk.ps1
 ```
-Output APK: `D:\projects\pc_remote_controller\mobile_app\build\app\outputs\flutter-apk\app-release.apk`.
+Output APK: `mobile_app/build/app/outputs/flutter-apk/app-release.apk`.

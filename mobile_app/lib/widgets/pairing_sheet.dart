@@ -198,7 +198,7 @@ class _PairingBottomSheetState extends State<PairingBottomSheet> {
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: const InputDecoration(
                   labelText: '6-Digit Pairing PIN',
-                  hintText: '850664',
+                  hintText: '123456',
                   counterText: '',
                   prefixIcon: Icon(Icons.lock_outline_rounded),
                 ),

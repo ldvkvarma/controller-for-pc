@@ -64,7 +64,7 @@ class _SecurityGateway implements PcTransportGateway {
     return const PairingSuccess(
       deviceId: 'dev_sec_1',
       deviceToken: 'tok_sec_1',
-      hostname: 'Desktop-PC',
+      hostname: 'WindowsPC',
       certFingerprint: 'FP1',
     );
   }
@@ -78,7 +78,7 @@ class _SecurityGateway implements PcTransportGateway {
     required String deviceToken,
     String? expectedFingerprint,
   }) async =>
-      'Desktop-PC';
+      'WindowsPC';
 
   @override
   Future<void> sendCommand({
@@ -124,7 +124,7 @@ void main() {
       port: 8765,
       useTls: false,
       pin: '123456',
-      deviceName: 'Android-Test',
+      deviceName: 'Android Phone',
     );
     expect(storage.pcs.length, 1);
 

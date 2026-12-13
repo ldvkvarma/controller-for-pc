@@ -54,7 +54,7 @@ class _FakeTransportGateway implements PcTransportGateway {
   }) async {
     return const [
       DiscoveredPc(
-        hostname: 'Desktop-PC',
+        hostname: 'WindowsPC',
         ipAddress: '192.168.1.100',
         wsPort: 8765,
         useTls: true,
@@ -76,7 +76,7 @@ class _FakeTransportGateway implements PcTransportGateway {
     return const PairingSuccess(
       deviceId: 'dev_test_01',
       deviceToken: 'tok_secret_01',
-      hostname: 'Desktop-PC',
+      hostname: 'WindowsPC',
       certFingerprint: 'ABC123',
     );
   }
@@ -90,7 +90,7 @@ class _FakeTransportGateway implements PcTransportGateway {
     required String deviceToken,
     String? expectedFingerprint,
   }) async {
-    return 'Desktop-PC';
+    return 'WindowsPC';
   }
 
   @override
@@ -155,14 +155,14 @@ void main() {
     await tester.tap(find.text('Scan LAN'));
     await tester.pumpAndSettle();
     expect(find.text('Discovered Windows PCs'), findsOneWidget);
-    expect(find.text('Desktop-PC'), findsOneWidget);
+    expect(find.text('WindowsPC'), findsOneWidget);
 
     // Open Pair modal from discovered PC and enter 6-digit PIN
     await tester.tap(find.text('Pair'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextFormField, '6-Digit Pairing PIN'),
-      '850664',
+      '123456',
     );
     await tester.tap(find.text('Pair & Connect'));
     await tester.pump();
@@ -177,6 +177,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Trusted Windows PCs'), findsOneWidget);
-    expect(find.text('Desktop-PC'), findsAtLeastNWidgets(1));
+    expect(find.text('WindowsPC'), findsAtLeastNWidgets(1));
   });
 }

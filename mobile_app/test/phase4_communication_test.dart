@@ -20,7 +20,7 @@ void main() {
         final offer = jsonEncode({
           'type': 'pcrc_offer',
           'version': 1,
-          'hostname': 'Desktop-PC',
+          'hostname': 'WindowsPC',
           'lan_ips': ['192.168.1.100'],
           'ws_port': 8765,
           'tls': true,
@@ -38,7 +38,7 @@ void main() {
       );
       final found = await service.scan(timeout: const Duration(milliseconds: 500));
       expect(found.length, 1);
-      expect(found.first.hostname, 'Desktop-PC');
+      expect(found.first.hostname, 'WindowsPC');
       expect(found.first.wsPort, 8765);
       expect(found.first.certFingerprint, 'FINGERPRINT123');
       expect(found.first.pairingActive, isTrue);
@@ -57,7 +57,7 @@ void main() {
       ws.add(jsonEncode({
         'type': 'hello',
         'version': 1,
-        'hostname': 'Desktop-PC',
+        'hostname': 'WindowsPC',
         'tls': false,
         'auth_required': true,
       }));
@@ -78,7 +78,7 @@ void main() {
             'data': {
               'device_id': 'dev_abc',
               'device_token': 'tok_xyz',
-              'hostname': 'Desktop-PC',
+              'hostname': 'WindowsPC',
             },
           }));
         } else if (type == 'auth') {
@@ -88,8 +88,8 @@ void main() {
             'id': msg['id'],
             'data': {
               'device_id': 'dev_abc',
-              'device_name': 'Android-Test',
-              'hostname': 'Desktop-PC',
+              'device_name': 'Android Phone',
+              'hostname': 'WindowsPC',
             },
           }));
         } else if (type == 'telemetry') {
@@ -98,7 +98,7 @@ void main() {
             'ok': true,
             'id': msg['id'],
             'data': {
-              'hostname': 'Desktop-PC',
+              'hostname': 'WindowsPC',
               'os': 'Windows 11',
               'lan_ips': ['192.168.1.100'],
               'cpu_percent': 12.5,
@@ -125,16 +125,16 @@ void main() {
         ipAddress: '127.0.0.1',
         port: httpServer.port,
         useTls: false,
-        pin: '850664',
-        deviceName: 'Android-Test',
+        pin: '123456',
+        deviceName: 'Android Phone',
       );
       expect(pairResult.deviceId, 'dev_abc');
       expect(pairResult.deviceToken, 'tok_xyz');
-      expect(pairResult.hostname, 'Desktop-PC');
+      expect(pairResult.hostname, 'WindowsPC');
 
       await gateway.requestTelemetry();
       final telemetry = await telemetryCompleter.future.timeout(const Duration(seconds: 2));
-      expect(telemetry.hostname, 'Desktop-PC');
+      expect(telemetry.hostname, 'WindowsPC');
       expect(telemetry.cpuPercent, 12.5);
       expect(telemetry.hasBattery, isFalse);
 
@@ -149,7 +149,7 @@ void main() {
         deviceId: 'dev_abc',
         deviceToken: 'tok_xyz',
       );
-      expect(host, 'Desktop-PC');
+      expect(host, 'WindowsPC');
       await gateway.emergencyDisconnect();
     } finally {
       await eventSub.cancel();

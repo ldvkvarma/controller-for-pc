@@ -123,7 +123,7 @@ class TestPhase10SecurityAndPerformance(unittest.IsolatedAsyncioTestCase):
                             {
                                 "id": "p1",
                                 "type": "pair",
-                                "payload": {"pin": pin, "device_name": "Android-Test"},
+                                "payload": {"pin": pin, "device_name": "Android Phone"},
                             }
                         )
                     )

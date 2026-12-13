@@ -68,7 +68,7 @@ class _XInputGateway implements PcTransportGateway {
     return const PairingSuccess(
       deviceId: 'dev_1',
       deviceToken: 'tok_1',
-      hostname: 'Desktop-PC',
+      hostname: 'WindowsPC',
       certFingerprint: 'FP1',
     );
   }
@@ -82,7 +82,7 @@ class _XInputGateway implements PcTransportGateway {
     required String deviceToken,
     String? expectedFingerprint,
   }) async =>
-      'Desktop-PC';
+      'WindowsPC';
 
   @override
   Future<void> sendCommand({
@@ -108,7 +108,7 @@ class _XInputGateway implements PcTransportGateway {
     _controller.add(
       const PcTelemetryEvent(
         PcTelemetry(
-          hostname: 'Desktop-PC',
+          hostname: 'WindowsPC',
           os: 'Windows 11',
           lanIps: ['192.168.1.100'],
           cpuPercent: 18,
@@ -142,7 +142,7 @@ void main() {
       port: 8765,
       useTls: false,
       pin: '123456',
-      deviceName: 'Android-Test',
+      deviceName: 'Android Phone',
     );
 
     await tester.pumpWidget(

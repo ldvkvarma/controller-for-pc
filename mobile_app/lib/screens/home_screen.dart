@@ -46,7 +46,7 @@ class HomeScreen extends StatelessWidget {
       port: input.port,
       useTls: input.useTls,
       pin: input.pin,
-      deviceName: 'Android Device',
+      deviceName: 'Android Phone',
       expectedFingerprint:
           preset != null && preset.certFingerprint.isNotEmpty
               ? preset.certFingerprint

@@ -3,7 +3,7 @@
 Builds a standalone Windows executable bundle (PCRemoteServer.exe) via PyInstaller.
 
 .EXAMPLE
-cd D:\projects\pc_remote_controller\windows_server
+cd windows_server
 .\packaging\build_windows_exe.ps1
 #>
 $ErrorActionPreference = "Stop"

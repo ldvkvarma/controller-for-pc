@@ -64,7 +64,7 @@ class _MediaGateway implements PcTransportGateway {
     return const PairingSuccess(
       deviceId: 'dev_1',
       deviceToken: 'tok_1',
-      hostname: 'Desktop-PC',
+      hostname: 'WindowsPC',
       certFingerprint: 'FP1',
     );
   }
@@ -78,7 +78,7 @@ class _MediaGateway implements PcTransportGateway {
     required String deviceToken,
     String? expectedFingerprint,
   }) async =>
-      'Desktop-PC';
+      'WindowsPC';
 
   @override
   Future<void> sendCommand({
@@ -140,7 +140,7 @@ void main() {
       port: 8765,
       useTls: false,
       pin: '123456',
-      deviceName: 'Android-Test',
+      deviceName: 'Android Phone',
     );
 
     await tester.pumpWidget(
