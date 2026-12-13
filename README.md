@@ -6,7 +6,6 @@ Local-network Android-to-Windows remote controller supporting Mouse, Keyboard, G
 
 - **Android App (`Controller.apk`)**: https://github.com/ldvkvarma/controller-for-pc/releases/latest/download/Controller.apk
 - **Windows Server Portable (`ControllerServer-Windows.zip`)**: https://github.com/ldvkvarma/controller-for-pc/releases/latest/download/ControllerServer-Windows.zip
-- **Windows Installer (`ControllerServerSetup.exe`, if built with Inno Setup)**: https://github.com/ldvkvarma/controller-for-pc/releases/latest/download/ControllerServerSetup.exe
 
 ## Network & Hardware Architecture
 
