@@ -1,0 +1,43 @@
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Secrets, Certificates, Pairing State & Runtime Data
+.env
+.env.*
+!.env.example
+*.key
+*.crt
+*.pem
+*.p12
+*.jks
+*.keystore
+key.properties
+windows_server/data/
+windows_server/certs/
+
+# Windows Python Server Build & Virtualenv
+windows_server/.venv/
+windows_server/venv/
+windows_server/build/
+windows_server/dist/
+windows_server/*.spec
+**/__pycache__/
+*.py[cod]
+*.log
+
+# Flutter / Android Local & Build Artifacts
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/build/
+mobile_app/flutter_*.png
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+mobile_app/android/app/debug/
+mobile_app/android/app/release/
+*.apk
+*.aab

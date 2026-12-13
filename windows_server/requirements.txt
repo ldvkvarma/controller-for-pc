@@ -1,0 +1,20 @@
+# PC Remote Controller (Windows Server) dependencies
+# Phase 1 environment setup
+
+# Lightweight asyncio WebSocket server with native TLS support
+websockets>=12.0,<15.0
+
+# Cross-platform mouse and keyboard automation (primary requested input layer)
+PyAutoGUI>=0.9.54,<1.0.0
+
+# Screenshot image encoding (used by PyAutoGUI screenshot handler)
+Pillow>=10.0.0,<12.0.0
+
+# Genuine virtual Xbox 360 / XInput gamepad emulation (requires ViGEmBus driver on Windows)
+vgamepad>=0.1.0,<0.2.0
+
+# Local TLS certificate generation, HMAC/PBKDF2 pairing, and token security
+cryptography>=42.0.0,<45.0.0
+
+# Low-overhead Windows system telemetry (CPU, RAM, battery if UPS present)
+psutil>=5.9.8,<7.0.0
